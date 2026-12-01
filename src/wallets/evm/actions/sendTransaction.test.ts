@@ -248,7 +248,7 @@ describe('sendTransaction — EIP-7702 authorization gating', () => {
     )
   })
 
-  it('falls back to V8 Calibur on Ethereum Mainnet (1), where CaliburV9 is not deployed', async () => {
+  it('defaults to CaliburV9 on Ethereum Mainnet (1)', async () => {
     mocks.getAccountsV2.mockResolvedValue({ data: [] })
     mocks.update.mockResolvedValue(delegatedRecord('acc_new_del'))
     mocks.getCode.mockResolvedValue(undefined)
@@ -257,7 +257,7 @@ describe('sendTransaction — EIP-7702 authorization gating', () => {
     await sendTransaction({ ...opts(account), chainId: 1 })
 
     expect(mocks.update).toHaveBeenCalledWith(
-      expect.objectContaining({ implementationType: 'Calibur', chainId: 1 }),
+      expect.objectContaining({ implementationType: 'CaliburV9', chainId: 1 }),
     )
   })
 
@@ -270,11 +270,11 @@ describe('sendTransaction — EIP-7702 authorization gating', () => {
     await sendTransaction({
       ...opts(account),
       chainId: 1,
-      implementationType: 'CaliburV9',
+      implementationType: 'Calibur',
     })
 
     expect(mocks.update).toHaveBeenCalledWith(
-      expect.objectContaining({ implementationType: 'CaliburV9' }),
+      expect.objectContaining({ implementationType: 'Calibur' }),
     )
   })
 })
