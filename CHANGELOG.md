@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.14.1
+
+### Patch Changes
+
+- [#174](https://github.com/openfort-xyz/openfort-node/pull/174) [`519daba`](https://github.com/openfort-xyz/openfort-node/commit/519daba34bad5b68cfecbd50b766128f2cc687c7) Thanks [@jamalavedra](https://github.com/jamalavedra)! - Default EIP-7702 delegated transactions on Ethereum Mainnet (chainId 1) to `CaliburV9` now that EntryPoint v0.9, Paymaster v9, and CaliburV9 are live on mainnet.
+
 ## 0.14.0
 
 ### Minor Changes
