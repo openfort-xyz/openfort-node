@@ -281,31 +281,32 @@ export class SolanaClient {
       )
     }
 
+    // Only the local encryption step is reported as an EncryptionError.
+    // Errors from the import API call propagate unchanged so callers see the
+    // real HTTP status and message.
+    let encryptedPrivateKey: string
     try {
       // Encrypt the private key with the server's RSA public key
-      const encryptedPrivateKey = encryptForImport(
+      encryptedPrivateKey = encryptForImport(
         privateKeyHex,
         IMPORT_ENCRYPTION_PUBLIC_KEY,
       )
-
-      // Call the import API
-      const response = await importPrivateKey({
-        encryptedPrivateKey,
-        chainType: 'SVM',
-      })
-
-      return toSolanaAccount({
-        id: response.id,
-        address: response.address,
-      })
     } catch (error) {
-      if (error instanceof UserInputValidationError) {
-        throw error
-      }
       throw new EncryptionError(
         `Failed to encrypt private key: ${error instanceof Error ? error.message : String(error)}`,
       )
     }
+
+    // Call the import API
+    const response = await importPrivateKey({
+      encryptedPrivateKey,
+      chainType: 'SVM',
+    })
+
+    return toSolanaAccount({
+      id: response.id,
+      address: response.address,
+    })
   }
 
   /**
