@@ -254,9 +254,6 @@ export class EvmClient {
       )
     }
 
-    // Only the local encryption step is reported as an EncryptionError.
-    // Errors from the import API call propagate unchanged so callers see the
-    // real HTTP status and message.
     let encryptedPrivateKey: string
     try {
       // Encrypt the private key with the server's RSA public key
