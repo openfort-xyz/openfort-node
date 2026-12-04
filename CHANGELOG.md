@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.1
+
+### Patch Changes
+
+- [#177](https://github.com/openfort-xyz/openfort-node/pull/177) [`0055e62`](https://github.com/openfort-xyz/openfort-node/commit/0055e627652974c444d63c01963e95289e8bc7ae) Thanks [@condor-agent](https://github.com/condor-agent)! - `importAccount` (EVM and Solana) now surfaces errors from the import API call unchanged instead of reporting them as `EncryptionError: Failed to encrypt private key`. `EncryptionError` is now only thrown when local encryption of the key fails.
+
 ## 0.15.0
 
 ### Minor Changes
