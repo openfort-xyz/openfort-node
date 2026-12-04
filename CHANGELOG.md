@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.0
+
+### Minor Changes
+
+- [#178](https://github.com/openfort-xyz/openfort-node/pull/178) [`075bd8f`](https://github.com/openfort-xyz/openfort-node/commit/075bd8f9dcc8ab054e6b06c2dca08312030981ca) Thanks [@jamalavedra](https://github.com/jamalavedra)! - Add `iam.users.update` to store custom metadata on a user, such as terms acceptance. Top-level keys merge into the stored object and a key set to `null` is removed. Users returned by the API now include `metadata`, `accounts.evm.embedded.pregenerate` and `accounts.solana.embedded.pregenerate` accept `metadata` to set it at creation, and `accounts.embedded.pregenerate` accepts and returns `metadata`.
+
 ## 0.14.1
 
 ### Patch Changes
