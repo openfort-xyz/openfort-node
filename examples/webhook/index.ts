@@ -31,7 +31,9 @@ app.post(
 				req.body.toString(),
 				signature,
 			);
-			console.info("Received webhook event:", event.type, event.data.id);
+			const eventType = String(event.type).replace(/[\r\n]/g, "");
+			const eventId = String(event.data.id).replace(/[\r\n]/g, "");
+			console.info("Received webhook event:", eventType, eventId);
 			res.status(200).send("OK");
 		} catch (e) {
 			console.error((e as Error).message);
