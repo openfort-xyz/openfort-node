@@ -7,7 +7,7 @@ settings:
 overrides:
   '@solana/kora>@solana/kit': ^6.1.0
   '@solana/kora>@solana-program/token': ^0.12.0
-  ws@<8.21.0: '>=8.21.0'
+  ws@<8.23.0: '>=8.23.0'
 
 importers:
 
@@ -910,7 +910,7 @@ packages:
   isows@1.0.7:
     resolution: {integrity: sha512-I1fSfDCZL5P0v33sVqeTDSpcstAg/N+wF5HS033mogOVIp4B+oHC7oOCsA3axAbBSGTJ8QubbNmnIRN/h8U7hg==}
     peerDependencies:
-      ws: '>=8.21.0'
+      ws: '>=8.23.0'
 
   math-intrinsics@1.1.0:
     resolution: {integrity: sha512-/IXtbwEk5HTPyEwyKX6hGkYXxM9nbj64B+ilVJnC/R6B0pH5G4V3b0pVbL7DBj4tkhBAppbQUlf6F6Xl9LHu1g==}
@@ -1073,8 +1073,8 @@ packages:
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
 
-  ws@8.22.0:
-    resolution: {integrity: sha512-Ydggc987+RO0AnWtZ/7Wq9FtNvcrL1b/RO0ud9mWjUPgDrsAAwQSF51sm2hm1XofbU/4jkpGEsLFsZZxU+1DOg==}
+  ws@8.23.2:
+    resolution: {integrity: sha512-k8Zc7HsqpROHbKpQHKLrwhmxCjtQjinQaM0+9KTmMvwl+kKvLKS3DZWvJYcBVcc1bRX0lo9T0zgVwmmclQ9V7g==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -1528,7 +1528,7 @@ snapshots:
       '@solana/functional': 6.1.0(typescript@5.9.3)
       '@solana/rpc-subscriptions-spec': 6.1.0(typescript@5.9.3)
       '@solana/subscribable': 6.1.0(typescript@5.9.3)
-      ws: 8.22.0
+      ws: 8.23.2
     optionalDependencies:
       typescript: 5.9.3
     transitivePeerDependencies:
@@ -1953,9 +1953,9 @@ snapshots:
 
   is-promise@4.0.0: {}
 
-  isows@1.0.7(ws@8.22.0):
+  isows@1.0.7(ws@8.23.2):
     dependencies:
-      ws: 8.22.0
+      ws: 8.23.2
 
   math-intrinsics@1.1.0: {}
 
@@ -2132,9 +2132,9 @@ snapshots:
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
       abitype: 1.2.3(typescript@5.9.3)
-      isows: 1.0.7(ws@8.22.0)
+      isows: 1.0.7(ws@8.23.2)
       ox: 0.10.6(typescript@5.9.3)
-      ws: 8.22.0
+      ws: 8.23.2
     optionalDependencies:
       typescript: 5.9.3
     transitivePeerDependencies:
@@ -2144,4 +2144,4 @@ snapshots:
 
   wrappy@1.0.2: {}
 
-  ws@8.22.0: {}
+  ws@8.23.2: {}
