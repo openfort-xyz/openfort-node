@@ -4,7 +4,7 @@
  */
 
 import { UserInputValidationError } from '../../../errors'
-import { sign } from '../../../openapi-client'
+import { type SignTypedDataRequest, sign } from '../../../openapi-client'
 import type { Address, Hex, TypedData, TypedDataDefinition } from '../types'
 import { normalizeSignature } from './normalizeSignature'
 
@@ -32,16 +32,12 @@ export interface SignTypedDataResult {
 }
 
 /**
- * Signs EIP-712 typed data via the Openfort API.
- * The typed data is hashed according to EIP-712 and signed.
- *
- * @param options - Sign typed data options
- * @returns The signature
+ * Typed data as the sign endpoint takes it: plain JSON, with bigints as decimal strings.
+ * The domain type is spelled out, so a bigint `chainId` stays part of the hash once it is a string.
  */
-export async function signTypedData<
-  T extends TypedData | Record<string, unknown> = TypedData,
-  P extends keyof T | 'EIP712Domain' = keyof T,
->(options: SignTypedDataOptions<T, P>): Promise<SignTypedDataResult> {
+export async function toTypedDataRequest(
+  typedData: TypedDataDefinition,
+): Promise<SignTypedDataRequest> {
   let viem: typeof import('viem')
   try {
     viem = await import('viem')
@@ -51,17 +47,34 @@ export async function signTypedData<
     )
   }
 
+  const { domain = {}, primaryType, message } = typedData
+  const types = {
+    EIP712Domain: viem.getTypesForEIP712Domain({ domain }),
+    ...typedData.types,
+  }
+  return JSON.parse(
+    JSON.stringify({ domain, types, primaryType, message }, (_key, value) =>
+      typeof value === 'bigint' ? value.toString() : value,
+    ),
+  )
+}
+
+/**
+ * Signs EIP-712 typed data via the Openfort API.
+ * The API hashes the typed data and evaluates it against `signEvmTypedData` policy rules.
+ *
+ * @param options - Sign typed data options
+ * @returns The signature
+ */
+export async function signTypedData<
+  T extends TypedData | Record<string, unknown> = TypedData,
+  P extends keyof T | 'EIP712Domain' = keyof T,
+>(options: SignTypedDataOptions<T, P>): Promise<SignTypedDataResult> {
   const { accountId, typedData } = options
 
-  // Hash the typed data using EIP-712
-  const hash = viem.hashTypedData(typedData)
+  const response = await sign(accountId, {
+    typedData: await toTypedDataRequest(typedData as TypedDataDefinition),
+  })
 
-  // Sign the hash via v2 API
-  const response = await sign(accountId, { data: hash })
-
-  const signature = normalizeSignature(response.signature)
-
-  return {
-    signature: signature as Hex,
-  }
+  return { signature: normalizeSignature(response.signature) as Hex }
 }
