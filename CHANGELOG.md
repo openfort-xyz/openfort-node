@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.0
+
+### Minor Changes
+
+- [#182](https://github.com/openfort-xyz/openfort-node/pull/182) [`1cda7ca`](https://github.com/openfort-xyz/openfort-node/commit/1cda7ca2fd1200c8e95eab1d6bcc5013f1d1799a) Thanks [@jamalavedra](https://github.com/jamalavedra)! - `signTypedData()` on backend wallets now sends the typed data to the API as structure instead of a client-side hash. The API evaluates it as `signEvmTypedData`, so `evmNetwork`, `evmTypedDataVerifyingContract` and `evmTypedDataField` policy criteria apply. A project with signing policies needs an `accept` rule on `signEvmTypedData` for typed-data signing; a rule on `signEvmHash` no longer covers it.
+
 ## 0.15.1
 
 ### Patch Changes
