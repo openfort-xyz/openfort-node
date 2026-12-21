@@ -7,6 +7,7 @@ import { UserInputValidationError } from '../../../errors'
 import { sign } from '../../../openapi-client'
 import { normalizeSignature } from '../actions/normalizeSignature'
 import { signHash as signHashAction } from '../actions/signHash'
+import { toTypedDataRequest } from '../actions/signTypedData'
 import type {
   Address,
   EvmAccount,
@@ -101,37 +102,9 @@ export function toEvmAccount(data: EvmAccountData): EvmAccount {
       const T extends TypedData | Record<string, unknown>,
       P extends keyof T | 'EIP712Domain' = keyof T,
     >(parameters: TypedDataDefinition<T, P>): Promise<Hex> {
-      let viem: typeof import('viem')
-      try {
-        viem = await import('viem')
-      } catch {
-        throw new UserInputValidationError(
-          '`viem` is required for signTypedData. Install it and try again.',
-        )
-      }
-
-      // Construct EIP712Domain types properly
-      const {
-        domain = {},
-        message,
-        primaryType,
-      } = parameters as TypedDataDefinition
-      const types = {
-        EIP712Domain: viem.getTypesForEIP712Domain({ domain }),
-        ...parameters.types,
-      }
-
-      const openApiMessage = {
-        domain,
-        types,
-        primaryType,
-        message,
-      }
-
-      // Sign the typed data via API
-      // Note: Openfort uses a generic sign endpoint, so we hash first
-      const hash = viem.hashTypedData(openApiMessage)
-      const result = await sign(id, { data: hash })
+      const result = await sign(id, {
+        typedData: await toTypedDataRequest(parameters as TypedDataDefinition),
+      })
 
       return normalizeSignature(result.signature) as Hex
     },

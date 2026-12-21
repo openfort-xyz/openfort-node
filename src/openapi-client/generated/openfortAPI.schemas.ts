@@ -5428,11 +5428,35 @@ export interface SignResponse {
 }
 
 /**
- * Request to sign data via backend wallet.
+ * A field of an EIP-712 struct type.
+ */
+export interface SignTypedDataRequestTypesField {
+  name: string;
+  type: string;
+}
+
+/**
+ * EIP-712 typed data, in the JSON form `eth_signTypedData_v4` takes.
+ */
+export interface SignTypedDataRequest {
+  /** The EIP-712 domain. */
+  domain: { [key: string]: unknown };
+  /** The struct definitions, keyed by type name. `EIP712Domain` may be omitted. */
+  types: { [key: string]: SignTypedDataRequestTypesField[] };
+  /** The name of the struct in `types` that `message` is an instance of. */
+  primaryType: string;
+  /** The struct to sign. Send integers that do not fit in 53 bits as decimal strings. */
+  message: { [key: string]: unknown };
+}
+
+/**
+ * Request to sign data via backend wallet. Send exactly one of `data` or `typedData`.
  */
 export interface SignRequest {
   /** The data to sign (hex-encoded transaction data or message hash). */
-  data: string;
+  data?: string;
+  /** EIP-712 typed data to hash and sign. EVM wallets only. */
+  typedData?: SignTypedDataRequest;
 }
 
 /**
