@@ -48,10 +48,9 @@ const policy = await openfort.policies.create({
         },
       ],
     },
-    {
-      action: "accept",
-      operation: "signEvmHash",
-    },
+    // Do not accept "signEvmHash" here. That rule signs any hash, including a token permit.
+    // Only a wallet's first send on a chain needs it:
+    // https://www.openfort.io/docs/configuration/policies#what-a-backend-send-is-evaluated-as
     {
       action: "accept",
       operation: "signEvmMessage",
