@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.1
+
+### Patch Changes
+
+- [#184](https://github.com/openfort-xyz/openfort-node/pull/184) [`e34e876`](https://github.com/openfort-xyz/openfort-node/commit/e34e876ce18bc7d5df4c1a0e000bb22994aee5f2) Thanks [@jamalavedra](https://github.com/jamalavedra)! - The `createAccountPolicy` example, which ships in the package, no longer accepts `signEvmHash`. That rule signs any hash, including a token permit. No SDK code changed.
+
 ## 0.16.0
 
 ### Minor Changes
